@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSurvey — Users</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="manage-users.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar"></div>
+  <main class="main">
+    <div id="header"></div>
+    <div class="content">
+
+      <!-- Skeleton Loading -->
+      <div class="skeleton" id="skeleton">
+        <div class="skeleton-stats">
+          <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+          <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+          <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+          <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        </div>
+        <div class="skeleton-filter"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-grid">
+          <div class="skeleton-card skeleton-card--lg"><div class="skeleton-shimmer"></div></div>
+          <div class="skeleton-card skeleton-card--lg"><div class="skeleton-shimmer"></div></div>
+        </div>
+      </div>
+
+      <!-- Main Content (hidden during skeleton) -->
+      <div class="users-page" id="usersPage" style="display:none">
+
+        <!-- Summary Stats -->
+        <section class="sec">
+          <div class="users-stats" id="usersStats">
+            <div class="stat-card" data-index="0">
+              <div class="stat-card__icon stat-card__icon--total">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-card__body">
+                <div class="stat-card__top">
+                  <span class="stat-card__value" id="sTotalUsers">0</span>
+                  <span class="stat-card__trend" id="sTotalTrend">0% active</span>
+                </div>
+                <span class="stat-card__label">Total Users</span>
+              </div>
+            </div>
+            <div class="stat-card" data-index="1">
+              <div class="stat-card__icon stat-card__icon--active">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="stat-card__body">
+                <div class="stat-card__top">
+                  <span class="stat-card__value" id="sActiveUsers">0</span>
+                  <span class="stat-card__trend stat-card__trend--green" id="sActiveTrend">0%</span>
+                </div>
+                <span class="stat-card__label">Active Users</span>
+              </div>
+            </div>
+            <div class="stat-card" data-index="2">
+              <div class="stat-card__icon stat-card__icon--subs">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <div class="stat-card__body">
+                <div class="stat-card__top">
+                  <span class="stat-card__value" id="sSubmissions">0</span>
+                  <span class="stat-card__trend stat-card__trend--blue">Total</span>
+                </div>
+                <span class="stat-card__label">Form Submissions</span>
+              </div>
+            </div>
+            <div class="stat-card" data-index="3">
+              <div class="stat-card__icon stat-card__icon--votes">
+                <i class="fas fa-check-double"></i>
+              </div>
+              <div class="stat-card__body">
+                <div class="stat-card__top">
+                  <span class="stat-card__value" id="sVotes">0</span>
+                  <span class="stat-card__trend stat-card__trend--amber">Total</span>
+                </div>
+                <span class="stat-card__label">Poll Votes</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Toolbar -->
+        <div class="filter-bar" id="filterBar">
+          <div class="filter-bar__left">
+            <div class="filter-bar__search">
+              <i class="fas fa-search"></i>
+              <input type="text" class="filter-bar__input" id="searchInput" placeholder="Search by name, email or role...">
+              <span class="filter-bar__hint">⌘K</span>
+            </div>
+            <div class="cdd" id="roleFilter">
+              <button class="cdd-trigger">
+                <i class="fas fa-user-tag cdd-trigger__icon"></i>
+                <span class="cdd-trigger__value">User</span>
+                <i class="fas fa-chevron-down cdd-trigger__arrow"></i>
+              </button>
+              <div class="cdd-menu">
+                <button class="cdd-opt" data-value="all"><i class="fas fa-check cdd-opt__check"></i> All Roles</button>
+                <button class="cdd-opt" data-value="admin"><i class="fas fa-check cdd-opt__check"></i> Admin</button>
+                <button class="cdd-opt" data-value="user"><i class="fas fa-check cdd-opt__check"></i> User</button>
+              </div>
+            </div>
+            <div class="cdd" id="statusFilter">
+              <button class="cdd-trigger">
+                <i class="fas fa-circle cdd-trigger__icon" style="font-size:8px;color:#10B981"></i>
+                <span class="cdd-trigger__value">All Status</span>
+                <i class="fas fa-chevron-down cdd-trigger__arrow"></i>
+              </button>
+              <div class="cdd-menu">
+                <button class="cdd-opt" data-value="all"><i class="fas fa-check cdd-opt__check"></i> All Status</button>
+                <button class="cdd-opt" data-value="active"><i class="fas fa-check cdd-opt__check"></i> Active</button>
+                <button class="cdd-opt" data-value="inactive"><i class="fas fa-check cdd-opt__check"></i> Inactive</button>
+              </div>
+            </div>
+            <div class="cdd" id="sortFilter">
+              <button class="cdd-trigger">
+                <i class="fas fa-arrow-down-wide-short cdd-trigger__icon"></i>
+                <span class="cdd-trigger__value">Newest</span>
+                <i class="fas fa-chevron-down cdd-trigger__arrow"></i>
+              </button>
+              <div class="cdd-menu">
+                <button class="cdd-opt" data-value="newest"><i class="fas fa-check cdd-opt__check"></i> Newest</button>
+                <button class="cdd-opt" data-value="oldest"><i class="fas fa-check cdd-opt__check"></i> Oldest</button>
+                <button class="cdd-opt" data-value="name"><i class="fas fa-check cdd-opt__check"></i> Name A-Z</button>
+                <button class="cdd-opt" data-value="name-desc"><i class="fas fa-check cdd-opt__check"></i> Name Z-A</button>
+                <button class="cdd-opt" data-value="activity"><i class="fas fa-check cdd-opt__check"></i> Last Active</button>
+              </div>
+            </div>
+          </div>
+          <div class="filter-bar__right">
+            <button class="filter-bar__reset" id="resetFilters">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- User Cards Grid -->
+        <section class="sec">
+          <div class="users-grid" id="usersGrid"></div>
+          <div class="users-empty" id="usersEmpty">
+            <div class="users-empty__illustration">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="56" stroke="#E8ECF0" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="60" cy="42" r="14" fill="#E8ECF0"/>
+                <path d="M36 90c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="#E8ECF0" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="60" cy="42" r="6" fill="#6D5DF6" opacity="0.15"/>
+                <path d="M52 90c0-8.284 6.716-15 15-15s15 6.716 15 15" stroke="#6D5DF6" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+              </svg>
+            </div>
+            <h3 class="users-empty__title">No Users Found</h3>
+            <p class="users-empty__desc">Users will appear here once they register or you invite them to the platform.</p>
+            <button class="users-empty__btn" id="emptyInvite">
+              <i class="fas fa-user-plus"></i> Invite User
+            </button>
+          </div>
+          <div class="users-grid-footer" id="usersGridFooter" style="display:none">
+            <span class="users-grid-footer__count" id="showingCount">Showing 0 users</span>
+          </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Recent User Activity</h2>
+            <span class="sec-count" id="actBadge">0</span>
+          </div>
+          <div class="activity-card">
+            <div class="timeline" id="activityTimeline"></div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Drawer Overlay -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- User Details Drawer -->
+<div class="drawer" id="userDrawer">
+  <div class="drawer-header">
+    <button class="drawer-close" id="drawerClose">
+      <i class="fas fa-times"></i>
+    </button>
+    <h3>User Profile</h3>
+    <div class="drawer-header__actions" id="drawerActions"></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<!-- Overlay for Modals -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Invite Modal -->
+<div class="modal" id="inviteModal">
+  <div class="modal-bg"></div>
+  <div class="modal-box">
+    <div class="modal-icon"><i class="fas fa-paper-plane"></i></div>
+    <h3 class="modal-title">Invite User</h3>
+    <p class="modal-desc">Send an invitation to join your platform. They'll receive an email with setup instructions.</p>
+    <div class="invite-form">
+      <div class="invite-field">
+        <label>Full Name</label>
+        <div class="invite-input-wrap">
+          <i class="fas fa-user"></i>
+          <input type="text" class="invite-input" id="inviteName" placeholder="John Doe">
+        </div>
+      </div>
+      <div class="invite-field">
+        <label>Email Address</label>
+        <div class="invite-input-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" class="invite-input" id="inviteEmail" placeholder="john@example.com">
+        </div>
+      </div>
+      <div class="invite-field">
+        <label>Role</label>
+        <div class="invite-role-select">
+          <button class="invite-role-btn" data-role="user" id="inviteRoleUser">
+            <i class="fas fa-user"></i> User
+          </button>
+          <button class="invite-role-btn" data-role="admin" id="inviteRoleAdmin">
+            <i class="fas fa-shield-alt"></i> Admin
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn--cancel" id="inviteCancel">Cancel</button>
+      <button class="modal-btn modal-btn--primary" id="inviteConfirm">
+        <i class="fas fa-paper-plane"></i> Send Invite
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="manage-users.js"></script>
+</body>
+</html>

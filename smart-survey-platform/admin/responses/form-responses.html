@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSurvey — Response Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="form-responses.css">
+</head>
+<body>
+
+<div class="app">
+  <div id="sidebar"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div id="header"></div>
+
+    <div class="content">
+      <!-- SUMMARY STATS -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card"><div class="stat-icon stat-icon--purple"><i class="fas fa-file-alt"></i></div><div><span class="stat-value" id="statForms">0</span><span class="stat-label">Total Forms</span></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon--green"><i class="fas fa-reply-all"></i></div><div><span class="stat-value" id="statTotal">0</span><span class="stat-label">Total Responses</span></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon--blue"><i class="fas fa-calendar-day"></i></div><div><span class="stat-value" id="statToday">0</span><span class="stat-label">Today</span></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon--red"><i class="fas fa-clock"></i></div><div><span class="stat-value" id="statAvg">0</span><span class="stat-label">Pending Review</span></div></div>
+      </div>
+
+      <!-- THREE-COLUMN WORKSPACE -->
+      <div class="workspace">
+        <!-- LEFT: FORMS SIDEBAR -->
+        <aside class="ws-left" id="wsLeft">
+          <div class="ws-left-header">
+            <h3>Forms</h3>
+            <span class="sec-count" id="formBadge">0</span>
+          </div>
+          <div class="ws-left-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search forms..." id="formSearch" class="ws-left-input">
+          </div>
+          <div class="ws-filter-row">
+            <button class="ws-filter-btn ws-filter-btn--active" data-filter="all">All</button>
+            <button class="ws-filter-btn" data-filter="active">Active</button>
+            <button class="ws-filter-btn" data-filter="inactive">Inactive</button>
+          </div>
+          <div class="ws-left-list" id="formList"></div>
+        </aside>
+
+        <!-- MIDDLE: RESPONSE TABLE -->
+        <div class="ws-middle" id="wsMiddle">
+          <div class="ws-middle-header">
+            <div>
+              <h3 id="selectedFormName">Select a Form</h3>
+              <span class="ws-middle-sub" id="selectedFormMeta">Choose a form from the left to view responses</span>
+            </div>
+            <div class="ws-middle-actions">
+              <div class="ws-search-inset">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Filter responses..." id="respFilterInput" class="ws-inset-input">
+              </div>
+              <button class="ws-middle-badge" id="respCountBadge">0</button>
+            </div>
+          </div>
+          <div class="ws-table-wrap" id="tableWrap">
+            <div class="loading-skeleton" id="loadingSkeleton">
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+            </div>
+          </div>
+          <div class="ws-pagination" id="pagination">
+            <button class="page-btn" id="pagePrev" disabled><i class="fas fa-chevron-left"></i></button>
+            <span class="page-info" id="pageInfo">0 of 0</span>
+            <button class="page-btn" id="pageNext" disabled><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- RIGHT: DETAILS PANEL -->
+        <aside class="ws-right" id="wsRight">
+          <div class="ws-right-empty" id="rightEmpty">
+            <i class="fas fa-arrow-left"></i>
+            <p>Select a response to view details</p>
+          </div>
+          <div class="ws-right-content" id="rightContent" style="display:none">
+            <div class="ws-right-top">
+              <button class="ws-right-close" id="closeDetail"><i class="fas fa-times"></i></button>
+              <div class="profile-card" id="profileCard">
+                <div class="profile-avatar" id="detailAvatar">?</div>
+                <div>
+                  <strong class="profile-name" id="detailName">—</strong>
+                  <span class="profile-email" id="detailEmail">—</span>
+                </div>
+              </div>
+              <div class="profile-meta">
+                <div class="profile-meta-item"><span class="pm-label">Submitted</span><span class="pm-value" id="detailTime">—</span></div>
+                <div class="profile-meta-item"><span class="pm-label">Device</span><span class="pm-value" id="detailDevice">Web</span></div>
+                <div class="profile-meta-item"><span class="pm-label">Browser</span><span class="pm-value" id="detailBrowser">Chrome</span></div>
+                <div class="profile-meta-item"><span class="pm-label">IP</span><span class="pm-value" id="detailIp">—</span></div>
+              </div>
+            </div>
+            <div class="ws-right-body" id="detailAnswers"></div>
+            <div class="ws-right-actions">
+              <button class="ws-ra-btn" id="printResp"><i class="fas fa-print"></i> Print</button>
+              <button class="ws-ra-btn" id="exportRespCsv"><i class="fas fa-download"></i> Export</button>
+              <button class="ws-ra-btn ws-ra-btn--danger" id="deleteResp"><i class="fas fa-trash-alt"></i> Delete</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <section class="activity-section">
+        <div class="activity-header">
+          <h3>Recent Activity</h3>
+          <span class="sec-count" id="actBadge">0</span>
+        </div>
+        <div class="activity-timeline" id="activityList">
+          <div class="activity-empty">No activity yet</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="deleteModal">
+  <div class="modal-bg" id="deleteModalBg"></div>
+  <div class="modal-box">
+    <div class="modal-icon"><i class="fas fa-exclamation-circle"></i></div>
+    <h3 class="modal-title">Delete Response</h3>
+    <p class="modal-desc">Are you sure you want to delete this response? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn--cancel" id="deleteCancel">Cancel</button>
+      <button class="modal-btn modal-btn--danger" id="deleteConfirm">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="form-responses.js"></script>
+</body>
+</html>

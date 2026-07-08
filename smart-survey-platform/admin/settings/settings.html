@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Smart Survey Platform</title>
+  <meta name="description" content="Manage your profile, preferences, and platform defaults.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="../../global/css/variables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar"></div>
+  <main class="main">
+    <div id="header"></div>
+    <div class="content">
+      <div class="settings-page">
+
+        <!-- 1. PROFILE ─────────────────────────── -->
+        <section class="settings-card">
+          <div class="settings-card__head">
+            <span class="settings-card__icon"><i class="fas fa-user"></i></span>
+            <div>
+              <h2>Profile</h2>
+              <p>Update your personal information and password.</p>
+            </div>
+          </div>
+
+          <!-- Avatar -->
+          <div class="settings-avatar-row">
+            <label class="settings-avatar" id="avatarEl" for="avatarInput" aria-label="Upload profile picture">
+              <span class="settings-avatar__overlay"><i class="fas fa-camera"></i></span>
+            </label>
+            <input type="file" id="avatarInput" accept="image/*">
+            <div class="settings-avatar-info">
+              <h3>Profile Picture</h3>
+              <p>Click the avatar to upload a JPG, PNG, or GIF. Max 2MB.</p>
+              <button type="button" class="settings-avatar-remove" id="avatarRemoveBtn" hidden>
+                <i class="fas fa-trash-alt"></i> Remove picture
+              </button>
+            </div>
+          </div>
+
+          <!-- Name + Email -->
+          <div class="settings-row">
+            <div class="settings-field">
+              <label class="settings-label" for="profileName">Admin Name</label>
+              <input type="text" class="settings-input" id="profileName" placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="settings-field">
+              <label class="settings-label" for="profileEmail">Email Address</label>
+              <input type="email" class="settings-input" id="profileEmail" placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PREFERENCES ─────────────────────── -->
+        <section class="settings-card">
+          <div class="settings-card__head">
+            <span class="settings-card__icon"><i class="fas fa-sliders"></i></span>
+            <div>
+              <h2>Preferences</h2>
+              <p>Personalize how the platform looks and behaves for you.</p>
+            </div>
+          </div>
+
+          <div class="settings-field">
+            <label class="settings-label">Theme</label>
+            <div class="settings-segmented" role="group" aria-label="Theme">
+              <button type="button" class="settings-segmented__btn" data-theme="light" id="themeLight">
+                <i class="fas fa-sun"></i> Light
+              </button>
+              <button type="button" class="settings-segmented__btn" data-theme="dark" id="themeDark">
+                <i class="fas fa-moon"></i> Dark
+              </button>
+            </div>
+            <span class="settings-hint">Preview applies to this page only — full theme rollout is coming soon.</span>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-field">
+              <label class="settings-label">Language</label>
+              <div class="cdd" id="cddLanguage">
+                <button type="button" class="cdd-trigger">
+                  <i class="fas fa-language cdd-trigger-icon"></i>
+                  <span class="cdd-value">English</span>
+                  <i class="fas fa-chevron-down cdd-arrow"></i>
+                </button>
+                <div class="cdd-menu" role="listbox"></div>
+              </div>
+            </div>
+            <div class="settings-field">
+              <label class="settings-label">Timezone</label>
+              <div class="cdd" id="cddTimezone">
+                <button type="button" class="cdd-trigger">
+                  <i class="fas fa-globe cdd-trigger-icon"></i>
+                  <span class="cdd-value">UTC</span>
+                  <i class="fas fa-chevron-down cdd-arrow"></i>
+                </button>
+                <div class="cdd-menu" role="listbox"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PLATFORM ────────────────────────── -->
+        <section class="settings-card">
+          <div class="settings-card__head">
+            <span class="settings-card__icon"><i class="fas fa-gear"></i></span>
+            <div>
+              <h2>Platform</h2>
+              <p>Defaults applied when creating new forms and polls.</p>
+            </div>
+          </div>
+
+          <div class="settings-toggle-field">
+            <div class="settings-toggle-info">
+              <span class="settings-label">Auto Save</span>
+              <span class="settings-hint">Automatically save form drafts while the admin edits them.</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="autoSaveToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-field" style="margin-top: 18px;">
+            <label class="settings-label">Default Submission Type</label>
+            <div class="cdd" id="cddSubmissionType">
+              <button type="button" class="cdd-trigger">
+                <i class="fas fa-repeat cdd-trigger-icon"></i>
+                <span class="cdd-value">Single Submission</span>
+                <i class="fas fa-chevron-down cdd-arrow"></i>
+              </button>
+              <div class="cdd-menu" role="listbox"></div>
+            </div>
+            <span class="settings-hint">Used as the default when creating a new form.</span>
+          </div>
+        </section>
+
+        <!-- 4. ABOUT ───────────────────────────── -->
+        <section class="settings-card">
+          <div class="settings-card__head">
+            <span class="settings-card__icon"><i class="fas fa-circle-info"></i></span>
+            <div>
+              <h2>About</h2>
+              <p>Platform information and credits.</p>
+            </div>
+          </div>
+
+          <div class="about-row">
+            <span class="about-row__label">Platform Name</span>
+            <span class="about-row__value about-row__value--accent" id="aboutName">—</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row__label">Version</span>
+            <span class="about-row__value" id="aboutVersion">—</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row__label">Developer</span>
+            <span class="about-row__value" id="aboutDev">—</span>
+          </div>
+        </section>
+
+        <!-- ACTIONS ────────────────────────────── -->
+        <div class="settings-actions">
+          <span class="settings-actions__info" id="settingsActionsInfo">
+            <i class="fas fa-circle-check"></i> All changes saved
+          </span>
+          <button type="button" class="btn-reset" id="resetSettingsBtn">
+            <i class="fas fa-rotate-left"></i> Reset
+          </button>
+          <button type="button" class="btn-save" id="saveSettingsBtn">
+            <i class="fas fa-floppy-disk"></i> Save Changes
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

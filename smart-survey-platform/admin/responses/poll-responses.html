@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSurvey — Poll Responses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="poll-responses.css">
+</head>
+<body>
+
+<div class="app">
+  <div id="sidebar"></div>
+
+  <main class="main">
+    <div id="header"></div>
+
+    <div class="content">
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card"><div class="stat-icon stat-icon--purple"><i class="fas fa-poll"></i></div><div><span class="stat-value" id="statPolls">0</span><span class="stat-label">Total Polls</span></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon--green"><i class="fas fa-vote-yea"></i></div><div><span class="stat-value" id="statTotal">0</span><span class="stat-label">Total Votes</span></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon--blue"><i class="fas fa-calendar-day"></i></div><div><span class="stat-value" id="statToday">0</span><span class="stat-label">Today</span></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon--amber"><i class="fas fa-users"></i></div><div><span class="stat-value" id="statVoters">0</span><span class="stat-label">Unique Voters</span></div></div>
+      </div>
+
+      <div class="workspace">
+        <aside class="ws-left" id="wsLeft">
+          <div class="ws-left-header">
+            <h3>Polls</h3>
+            <span class="sec-count" id="pollBadge">0</span>
+          </div>
+          <div class="ws-left-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search polls..." id="pollSearch" class="ws-left-input">
+          </div>
+          <div class="ws-filter-row">
+            <button class="ws-filter-btn ws-filter-btn--active" data-filter="all">All</button>
+            <button class="ws-filter-btn" data-filter="active">Active</button>
+            <button class="ws-filter-btn" data-filter="closed">Closed</button>
+          </div>
+          <div class="ws-left-list" id="pollList"></div>
+        </aside>
+
+        <div class="ws-middle" id="wsMiddle">
+          <div class="ws-middle-header">
+            <div>
+              <h3 id="selectedPollName">Select a Poll</h3>
+              <span class="ws-middle-sub" id="selectedPollMeta">Choose a poll from the left to view votes</span>
+            </div>
+            <div class="ws-middle-actions">
+              <div class="ws-search-inset">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Filter votes..." id="voteFilterInput" class="ws-inset-input">
+              </div>
+              <button class="ws-middle-badge" id="voteCountBadge">0</button>
+            </div>
+          </div>
+          <div class="ws-table-wrap" id="tableWrap">
+            <div class="loading-skeleton" id="loadingSkeleton">
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+              <div class="skeleton-row"><div class="skeleton-shimmer"></div></div>
+            </div>
+          </div>
+          <div class="ws-pagination" id="pagination">
+            <button class="page-btn" id="pagePrev" disabled><i class="fas fa-chevron-left"></i></button>
+            <span class="page-info" id="pageInfo">0 of 0</span>
+            <button class="page-btn" id="pageNext" disabled><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <aside class="ws-right" id="wsRight">
+          <div class="ws-right-empty" id="rightEmpty">
+            <i class="fas fa-chart-pie"></i>
+            <p>Select a poll to view analytics</p>
+          </div>
+          <div class="ws-right-summary" id="rightSummary" style="display:none">
+            <div class="ps-header">
+              <div class="ps-header-top">
+                <span class="ps-icon"><i class="fas fa-chart-pie"></i></span>
+                <span class="ps-title">Poll Summary</span>
+              </div>
+              <div class="ps-question" id="psQuestion">—</div>
+              <div class="ps-meta-row" id="psMeta"></div>
+            </div>
+            <div class="ps-body" id="psBody">
+              <div id="psOptionResults"></div>
+              <div id="psStats"></div>
+              <div id="psCharts"></div>
+              <div id="psEmpty" style="display:none"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="activity-section">
+        <div class="activity-header">
+          <h3>Recent Voting Activity</h3>
+          <span class="sec-count" id="actBadge">0</span>
+        </div>
+        <div class="activity-timeline" id="activityList">
+          <div class="activity-empty">No activity yet</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="deleteModal">
+  <div class="modal-bg" id="deleteModalBg"></div>
+  <div class="modal-box">
+    <div class="modal-icon"><i class="fas fa-exclamation-circle"></i></div>
+    <h3 class="modal-title">Delete Vote</h3>
+    <p class="modal-desc">Are you sure you want to delete this vote? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn--cancel" id="deleteCancel">Cancel</button>
+      <button class="modal-btn modal-btn--danger" id="deleteConfirm">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Voter Detail Modal -->
+<div class="voter-overlay" id="voterOverlay"></div>
+<div class="voter-drawer" id="voterDrawer">
+  <div class="voter-header">
+    <h3><i class="fas fa-user"></i> Voter Details</h3>
+    <button class="voter-close" id="voterClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="voter-body" id="voterBody">
+    <div class="voter-card" id="voterCard">
+      <div class="voter-avatar" id="voterAvatar">?</div>
+      <div class="voter-info">
+        <strong class="voter-name" id="voterName">—</strong>
+        <span class="voter-email" id="voterEmail">—</span>
+      </div>
+    </div>
+    <div class="voter-details">
+      <div class="vd-item"><span class="vd-label">Voted</span><span class="vd-value" id="voterTime">—</span></div>
+      <div class="vd-item"><span class="vd-label">Selected Options</span><span class="vd-value" id="voterChoices">—</span></div>
+    </div>
+    <div class="voter-answers" id="voterAnswers"></div>
+  </div>
+  <div class="voter-footer">
+    <div class="voter-footer-row">
+      <button class="voter-btn voter-btn--danger" id="voterDeleteBtn"><i class="fas fa-trash-alt"></i> Delete Vote</button>
+      <button class="voter-btn voter-btn--primary" id="voterCloseBtn"><i class="fas fa-check"></i> Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="poll-responses.js"></script>
+</body>
+</html>

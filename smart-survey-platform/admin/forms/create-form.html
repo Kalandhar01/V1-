@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSurvey — Create Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="create-form.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar"></div>
+  <main class="main">
+    <div id="header"></div>
+    <div class="fb" id="fb">
+
+      <!-- LEFT: Toolbox -->
+      <aside class="fb-toolbox" id="fbToolbox">
+        <div class="fb-toolbox__header">
+          <div class="fb-toolbox__title">
+            <i class="fas fa-cube"></i>
+            <span>Field Toolbox</span>
+          </div>
+          <span class="fb-toolbox__count" id="toolboxCount">0</span>
+        </div>
+        <div class="fb-toolbox__search">
+          <i class="fas fa-search"></i>
+          <input type="text" class="fb-toolbox__search-input" id="toolboxSearch" placeholder="Search fields...">
+        </div>
+        <div class="fb-toolbox__body" id="toolboxBody"></div>
+      </aside>
+
+      <!-- CENTER: Canvas -->
+      <div class="fb-canvas" id="fbCanvas">
+        <div class="fb-canvas__header">
+          <!-- SECTION 1 — Top Row -->
+          <div class="poll-header-top">
+            <div class="poll-header-top__left">
+              <select id="formCategory" class="poll-cat-select">
+                <option value="survey">Survey</option>
+                <option value="feedback">Feedback</option>
+                <option value="registration">Registration</option>
+                <option value="contact">Contact</option>
+                <option value="application">Application</option>
+                <option value="order">Order</option>
+                <option value="support">Support</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="poll-header-top__right">
+              <div class="fb-toggle" id="subTypeToggle">
+                <button class="fb-toggle__btn fb-toggle__btn--active" data-value="single"><i class="fas fa-user-check"></i> Single</button>
+                <button class="fb-toggle__btn" data-value="multiple"><i class="fas fa-redo"></i> Multiple</button>
+              </div>
+              <div class="fb-toggle" id="statusToggle">
+                <button class="fb-toggle__btn fb-toggle__btn--active" data-value="draft"><i class="fas fa-pen"></i> Draft</button>
+                <button class="fb-toggle__btn" data-value="published"><i class="fas fa-globe"></i> Published</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2 — Form Name -->
+          <div class="poll-header-question">
+            <input type="text" class="fb-canvas__name poll-question-input" id="formName" placeholder="Untitled Form">
+          </div>
+
+          <!-- SECTION 2 — Description -->
+          <div class="poll-header-desc">
+            <textarea class="fb-canvas__desc poll-desc-input" id="formDesc" placeholder="Add an optional description..." rows="1"></textarea>
+          </div>
+
+          <!-- SECTION 3 — Availability Chip -->
+          <div class="poll-avail-chip" id="formAvail">
+            <div class="poll-avail-chip__trigger" id="formAvailTrigger">
+              <div class="poll-avail-chip__trigger-left">
+                <i class="fas fa-clock"></i>
+                <span class="poll-avail-chip__trigger-status" id="formAvailStatus">No Expiry</span>
+              </div>
+              <div class="poll-avail-chip__trigger-right">
+                <span class="poll-avail-chip__configure-text">Configure <i class="fas fa-chevron-down poll-avail-chip__chevron" id="formAvailChevron"></i></span>
+              </div>
+            </div>
+            <div class="poll-avail-chip__body" id="formAvailBody">
+              <div class="poll-avail-chip__dates">
+                <div class="poll-avail-chip__block">
+                  <label class="poll-avail-chip__label">Start Date</label>
+                  <div class="poll-avail-chip__inputs">
+                    <input type="date" class="poll-avail-chip__input" id="formStartDate">
+                    <input type="time" class="poll-avail-chip__input" id="formStartTime">
+                  </div>
+                </div>
+                <div class="poll-avail-chip__block" id="formEndGroup">
+                  <label class="poll-avail-chip__label">End Date</label>
+                  <div class="poll-avail-chip__inputs">
+                    <input type="date" class="poll-avail-chip__input" id="formEndDate">
+                    <input type="time" class="poll-avail-chip__input" id="formEndTime">
+                  </div>
+                </div>
+              </div>
+              <div class="poll-avail-chip__options">
+                <label class="poll-avail-chip__switch" id="formNoExpiryLabel">
+                  <input type="checkbox" id="formNoExpiry">
+                  <span class="poll-avail-chip__switch-track"><span class="poll-avail-chip__switch-thumb"></span></span>
+                  <span class="poll-avail-chip__switch-text">No Expiry</span>
+                </label>
+                <div class="poll-avail-chip__tz">
+                  <i class="fas fa-globe"></i>
+                  <span id="formTimezone">UTC <span id="formTzOffset"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fb-canvas__toolbar" id="canvasToolbar">
+          <div class="fb-canvas__toolbar-left">
+            <button class="tb-btn" id="undoBtn" title="Undo" disabled><i class="fas fa-undo"></i></button>
+            <button class="tb-btn" id="redoBtn" title="Redo" disabled><i class="fas fa-redo"></i></button>
+            <div class="tb-divider"></div>
+            <button class="tb-btn" id="previewBtn"><i class="fas fa-eye"></i> Preview</button>
+            <button class="tb-btn tb-btn--ghost" id="resetBtn"><i class="fas fa-trash-alt"></i> Reset</button>
+            <div class="tb-divider"></div>
+            <button class="tb-btn" id="importBtn" title="Import JSON"><i class="fas fa-file-import"></i></button>
+            <button class="tb-btn" id="exportBtn" title="Export JSON"><i class="fas fa-file-export"></i></button>
+          </div>
+          <div class="fb-canvas__toolbar-right">
+            <button class="tb-btn tb-btn--primary" id="saveDraftBtn"><i class="fas fa-save"></i> Save Draft</button>
+            <button class="tb-btn tb-btn--gradient" id="publishBtn"><i class="fas fa-rocket"></i> Publish</button>
+          </div>
+        </div>
+
+        <div class="fb-canvas__dropzone" id="dropzone">
+          <div class="fb-empty" id="canvasEmpty">
+            <div class="fb-empty__icon">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <rect x="10" y="16" width="60" height="48" rx="8" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="24" y1="32" x2="56" y2="32" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="24" y1="40" x2="48" y2="40" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="24" y1="48" x2="52" y2="48" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="66" cy="14" r="10" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
+                <line x1="66" y1="10" x2="66" y2="18" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="62" y1="14" x2="70" y2="14" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4 class="fb-empty__title">Drop fields here</h4>
+            <p class="fb-empty__desc">Click any field from the toolbox or drag them here to start building your form.</p>
+          </div>
+          <div class="fb-canvas__fields" id="canvasFields"></div>
+        </div>
+
+        <input type="file" id="jsonInput" accept=".json" style="display:none">
+      </div>
+
+      <!-- RIGHT: Properties -->
+      <aside class="fb-props" id="fbProps">
+        <div class="fb-props__header">
+          <i class="fas fa-sliders-h"></i>
+          <span>Field Properties</span>
+        </div>
+        <div class="fb-props__body" id="propsBody">
+          <div class="fb-props__empty">
+            <div class="fb-props__empty-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect x="6" y="10" width="36" height="28" rx="6" stroke="#D1D5DB" stroke-width="1.5"/>
+                <line x1="14" y1="20" x2="34" y2="20" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="14" y1="26" x2="28" y2="26" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>No Field Selected</h4>
+            <p>Click on a field in the canvas to edit its properties.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<!-- Preview Modal -->
+<div class="fb-overlay" id="previewOverlay"></div>
+<div class="fb-modal" id="previewModal">
+  <div class="fb-modal__header">
+    <h3><i class="fas fa-eye"></i> Form Preview</h3>
+    <button class="fb-modal__close" id="previewClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="fb-modal__body" id="previewBody"></div>
+  <div class="fb-modal__footer">
+    <button class="fb-modal__btn" id="previewCloseBtn">Close Preview</button>
+  </div>
+</div>
+
+<!-- Publish Confirmation -->
+<div class="fb-overlay" id="publishOverlay"></div>
+<div class="fb-modal fb-modal--sm" id="publishModal">
+  <div class="fb-modal__header">
+    <h3><i class="fas fa-rocket"></i> Publish Form</h3>
+    <button class="fb-modal__close" id="publishClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="fb-modal__body" id="publishBody">
+    <p style="color:var(--t2);font-size:15px;line-height:1.6">Ready to publish <strong id="publishFormName">this form</strong>? Users will be able to access and submit it immediately.</p>
+  </div>
+  <div class="fb-modal__footer">
+    <button class="fb-modal__btn fb-modal__btn--ghost" id="publishCancel">Cancel</button>
+    <button class="fb-modal__btn fb-modal__btn--primary" id="publishConfirm"><i class="fas fa-rocket"></i> Publish</button>
+  </div>
+</div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/utils.js"></script>
+<script src="../../global/js/validation.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="create-form.js"></script>
+</body>
+</html>

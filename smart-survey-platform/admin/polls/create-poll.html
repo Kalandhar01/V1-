@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSurvey — Create Poll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="../forms/create-form.css">
+  <link rel="stylesheet" href="create-poll.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar"></div>
+  <main class="main">
+    <div id="header"></div>
+    <div class="fb" id="pollBuilder">
+      <aside class="fb-toolbox">
+        <div class="fb-toolbox__header">
+          <div class="fb-toolbox__title"><i class="fas fa-poll"></i><span>Poll Toolbox</span></div>
+          <span class="fb-toolbox__count" id="optionCount">0</span>
+        </div>
+        <div class="fb-toolbox__search">
+          <i class="fas fa-search"></i>
+          <input type="text" class="fb-toolbox__search-input" id="optionSearch" placeholder="Search options...">
+        </div>
+        <div class="fb-toolbox__body" id="toolboxBody"></div>
+      </aside>
+
+      <div class="fb-canvas">
+        <div class="fb-canvas__header">
+          <!-- SECTION 1 — Top Row -->
+          <div class="poll-header-top">
+            <div class="poll-header-top__left">
+              <select id="pollCategory" class="poll-cat-select">
+                <option value="general">General</option>
+                <option value="feedback">Feedback</option>
+                <option value="event">Event</option>
+                <option value="hr">HR</option>
+                <option value="education">Education</option>
+                <option value="marketing">Marketing</option>
+                <option value="product">Product</option>
+                <option value="survey">Survey</option>
+                <option value="custom">Custom</option>
+              </select>
+              <div class="poll-tags-wrap">
+                <div class="poll-tags-list" id="pollTagsList"></div>
+                <input type="text" id="pollTagsInput" placeholder="Add tag..." class="poll-tags-input">
+              </div>
+            </div>
+            <div class="poll-header-top__right">
+              <div class="fb-toggle" id="choiceToggle">
+                <button class="fb-toggle__btn fb-toggle__btn--active" data-value="single"><i class="fas fa-dot-circle"></i> Single</button>
+                <button class="fb-toggle__btn" data-value="multiple"><i class="fas fa-check-square"></i> Multiple</button>
+              </div>
+              <div class="fb-toggle" id="statusToggle">
+                <button class="fb-toggle__btn fb-toggle__btn--active" data-value="draft"><i class="fas fa-pen"></i> Draft</button>
+                <button class="fb-toggle__btn" data-value="published"><i class="fas fa-globe"></i> Published</button>
+                <button class="fb-toggle__btn" data-value="archived"><i class="fas fa-archive"></i> Archived</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2 — Question -->
+          <div class="poll-header-question">
+            <input type="text" class="fb-canvas__name poll-question-input" id="pollQuestion" placeholder="Today's Attendance">
+          </div>
+
+          <!-- SECTION 2 — Description -->
+          <div class="poll-header-desc">
+            <textarea class="fb-canvas__desc poll-desc-input" id="pollDescription" placeholder="Add an optional description..." rows="1"></textarea>
+          </div>
+
+          <!-- SECTION 3 — Availability Chip -->
+          <div class="poll-avail-chip" id="pollAvail">
+            <div class="poll-avail-chip__trigger" id="pollAvailTrigger">
+              <div class="poll-avail-chip__trigger-left">
+                <i class="fas fa-clock"></i>
+                <span class="poll-avail-chip__trigger-status" id="pollAvailStatus">No Expiry</span>
+              </div>
+              <div class="poll-avail-chip__trigger-right">
+                <span class="poll-avail-chip__configure-text">Configure <i class="fas fa-chevron-down poll-avail-chip__chevron" id="pollAvailChevron"></i></span>
+              </div>
+            </div>
+            <div class="poll-avail-chip__body" id="pollAvailBody">
+              <div class="poll-avail-chip__dates">
+                <div class="poll-avail-chip__block">
+                  <label class="poll-avail-chip__label">Start Date</label>
+                  <div class="poll-avail-chip__inputs">
+                    <input type="date" class="poll-avail-chip__input" id="pollStartDate">
+                    <input type="time" class="poll-avail-chip__input" id="pollStartTime">
+                  </div>
+                </div>
+                <div class="poll-avail-chip__block" id="pollEndGroup">
+                  <label class="poll-avail-chip__label">End Date</label>
+                  <div class="poll-avail-chip__inputs">
+                    <input type="date" class="poll-avail-chip__input" id="pollEndDate">
+                    <input type="time" class="poll-avail-chip__input" id="pollEndTime">
+                  </div>
+                </div>
+              </div>
+              <div class="poll-avail-chip__options">
+                <label class="poll-avail-chip__switch" id="pollNoExpiryLabel">
+                  <input type="checkbox" id="pollNoExpiry">
+                  <span class="poll-avail-chip__switch-track"><span class="poll-avail-chip__switch-thumb"></span></span>
+                  <span class="poll-avail-chip__switch-text">No Expiry</span>
+                </label>
+                <label class="poll-avail-chip__switch" id="pollAutoCloseLabel">
+                  <input type="checkbox" id="pollAutoClose">
+                  <span class="poll-avail-chip__switch-track"><span class="poll-avail-chip__switch-thumb"></span></span>
+                  <span class="poll-avail-chip__switch-text">Auto Close</span>
+                </label>
+                <div class="poll-avail-chip__tz">
+                  <i class="fas fa-globe"></i>
+                  <span id="pollTimezone">UTC <span id="pollTzOffset"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fb-canvas__toolbar">
+          <div class="fb-canvas__toolbar-left">
+            <button class="tb-btn" id="undoBtn" title="Undo" disabled><i class="fas fa-undo"></i></button>
+            <button class="tb-btn" id="redoBtn" title="Redo" disabled><i class="fas fa-redo"></i></button>
+            <div class="tb-divider"></div>
+            <button class="tb-btn" id="previewBtn"><i class="fas fa-eye"></i> Preview</button>
+            <button class="tb-btn tb-btn--ghost" id="resetBtn"><i class="fas fa-trash-alt"></i> Reset</button>
+            <div class="tb-divider"></div>
+            <button class="tb-btn" id="importPollBtn" title="Import JSON"><i class="fas fa-file-import"></i></button>
+            <button class="tb-btn" id="exportPollBtn" title="Export JSON"><i class="fas fa-file-export"></i></button>
+          </div>
+          <div class="fb-canvas__toolbar-right">
+            <button class="tb-btn tb-btn--primary" id="saveDraftBtn"><i class="fas fa-save"></i> Save Draft</button>
+            <button class="tb-btn tb-btn--gradient" id="publishBtn"><i class="fas fa-rocket"></i> Publish</button>
+          </div>
+        </div>
+
+        <div class="fb-canvas__dropzone" id="dropzone">
+          <div class="fb-empty" id="canvasEmpty">
+            <div class="fb-empty__icon"><i class="fas fa-poll" style="font-size:52px;color:var(--accent);opacity:.35"></i></div>
+            <h4 class="fb-empty__title">Drop options here</h4>
+            <p class="fb-empty__desc">Click or drag poll options into the canvas to build a voteable poll.</p>
+          </div>
+          <div class="fb-canvas__fields" id="optionList"></div>
+        </div>
+        <input type="file" id="pollJsonInput" accept=".json" style="display:none">
+      </div>
+
+      <aside class="fb-props">
+        <div class="fb-props__header"><i class="fas fa-sliders-h"></i><span>Poll Properties</span></div>
+        <div class="fb-props__body" id="propsBody"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="fb-overlay" id="previewOverlay"></div>
+<div class="fb-modal" id="previewModal">
+  <div class="fb-modal__header">
+    <h3><i class="fas fa-eye"></i> Poll Preview</h3>
+    <button class="fb-modal__close" id="previewClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="fb-modal__body" id="previewBody"></div>
+  <div class="fb-modal__footer">
+    <button class="fb-modal__btn" id="previewCloseBtn">Close Preview</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/utils.js"></script>
+<script src="../../global/js/validation.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="create-poll.js"></script>
+</body>
+</html>

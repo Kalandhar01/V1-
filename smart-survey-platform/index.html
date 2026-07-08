@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Survey — Enterprise Survey, Forms & Polling Platform</title>
+  <meta name="description" content="Enterprise-grade survey, forms and polling platform for organizations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global/css/reset.css">
+  <link rel="stylesheet" href="global/css/variables.css">
+  <link rel="stylesheet" href="landing/landing.css">
+</head>
+<body>
+
+  <div class="bg">
+    <div class="bg-blob bg-blob--1"></div>
+    <div class="bg-blob bg-blob--2"></div>
+    <div class="bg-blob bg-blob--3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg class="nav-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span class="nav-logo-text">SmartForms</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="auth/login.html" class="nav-link nav-link--login">Login</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Enterprise grade</div>
+      <h1 class="hero-title">
+        Build enterprise surveys,<br>
+        forms <span class="hero-title-gradient">&amp; polls</span><br>
+        without code
+      </h1>
+      <p class="hero-subtitle">
+        Empower your organization with dynamic surveys, registration forms, feedback systems, onboarding workflows, and live polls — configured in minutes, no development required.
+      </p>
+      <div class="hero-actions">
+        <a href="auth/login.html" class="btn btn--primary">
+          <span>Get Started</span>
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">10k+</span>
+          <span class="hero-stat-label">Forms created</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">50k+</span>
+          <span class="hero-stat-label">Responses collected</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">99.9%</span>
+          <span class="hero-stat-label">Uptime</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Smart Survey Platform &bull; Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="global/js/constants.js"></script>
+  <script src="landing/landing.js"></script>
+</body>
+</html>

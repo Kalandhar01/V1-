@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Smart Survey Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="../../global/css/variables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-logo">
+          <i class="fas fa-layer-group"></i>
+          <span>SmartForms</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--active">
+          <i class="fas fa-th-large"></i>
+          Dashboard
+        </a>
+        <a href="../forms/forms.html" class="sidebar-link">
+          <i class="fas fa-file-alt"></i>
+          Forms
+        </a>
+        <a href="../polls/polls.html" class="sidebar-link">
+          <i class="fas fa-poll"></i>
+          Polls
+        </a>
+        <a href="../history/history.html" class="sidebar-link">
+          <i class="fas fa-history"></i>
+          History
+        </a>
+        <a href="../profile/profile.html" class="sidebar-link">
+          <i class="fas fa-user"></i>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="sidebar-user-avatar" id="userAvatar">U</div>
+          <div class="sidebar-user-info">
+            <strong id="userName">User</strong>
+            <span id="userEmail">user@smartforms.com</span>
+          </div>
+        </div>
+        <button class="sidebar-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="main-header-left">
+          <h1 class="main-title">Dashboard</h1>
+          <p class="main-subtitle" id="greeting">Welcome back!</p>
+        </div>
+        <div class="main-header-right">
+          <a href="../forms/forms.html" class="btn btn--primary">
+            <i class="fas fa-file-alt"></i>
+            View Forms
+          </a>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--forms">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="availableForms">0</span>
+            <span class="stat-label">Available Forms</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--polls">
+            <i class="fas fa-poll"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="availablePolls">0</span>
+            <span class="stat-label">Available Polls</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--submitted">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="submittedCount">0</span>
+            <span class="stat-label">Submitted</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--votes">
+            <i class="fas fa-vote-yea"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="votedCount">0</span>
+            <span class="stat-label">Voted</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Active Forms</h2>
+            <a href="../forms/forms.html" class="card-link">View all</a>
+          </div>
+          <div class="card-body" id="activeFormsList">
+            <p class="empty-state">No forms available</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Active Polls</h2>
+            <a href="../polls/polls.html" class="card-link">View all</a>
+          </div>
+          <div class="card-body" id="activePollsList">
+            <p class="empty-state">No polls available</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid" style="margin-top:16px">
+        <div class="card">
+          <div class="card-header">
+            <h2>Recently Submitted Forms</h2>
+          </div>
+          <div class="card-body" id="recentFormsList">
+            <p class="empty-state">No submissions yet</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Recently Voted Polls</h2>
+          </div>
+          <div class="card-body" id="recentPollsList">
+            <p class="empty-state">No votes yet</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script src="../../global/js/constants.js"></script>
+  <script src="../../global/js/auth.js"></script>
+  <script src="../../global/js/storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

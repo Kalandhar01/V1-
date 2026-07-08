@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — Smart Survey Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="../../global/css/variables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="history.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../dashboard/dashboard.html" class="sidebar-logo">
+          <i class="fas fa-layer-group"></i><span>SmartForms</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../dashboard/dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="../forms/forms.html" class="sidebar-link"><i class="fas fa-file-alt"></i> Forms</a>
+        <a href="../polls/polls.html" class="sidebar-link"><i class="fas fa-poll"></i> Polls</a>
+        <a href="history.html" class="sidebar-link sidebar-link--active"><i class="fas fa-history"></i> History</a>
+        <a href="../profile/profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="sidebar-user-avatar" id="userAvatar">U</div>
+          <div class="sidebar-user-info">
+            <strong id="userName">User</strong>
+            <span id="userEmail">user@smartforms.com</span>
+          </div>
+        </div>
+        <button class="sidebar-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+        <div class="main-header-left">
+          <h1 class="main-title">My History</h1>
+          <p class="main-subtitle">Track all your form submissions and poll votes</p>
+        </div>
+        <div class="main-header-right">
+          <div class="portal-search" style="margin:0;min-width:240px">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search history..." style="border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px;width:100%">
+          </div>
+        </div>
+      </header>
+
+      <div class="hist-tabs">
+        <button class="hist-tab hist-tab--active" data-tab="forms">Forms</button>
+        <button class="hist-tab" data-tab="polls">Polls</button>
+      </div>
+
+      <div class="hist-list" id="historyList">
+        <div class="empty-state">No history yet</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script src="../../global/js/constants.js"></script>
+  <script src="../../global/js/storage.js"></script>
+  <script src="../../global/js/utils.js"></script>
+  <script src="../../global/js/auth.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

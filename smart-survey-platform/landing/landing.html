@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Survey — Build Forms & Polls Without Code</title>
+  <meta name="description" content="Create powerful surveys, forms, and live polls with a fully dynamic configuration system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../global/css/reset.css">
+  <link rel="stylesheet" href="../global/css/variables.css">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+  <div class="bg">
+    <div class="bg-blob bg-blob--1"></div>
+    <div class="bg-blob bg-blob--2"></div>
+    <div class="bg-blob bg-blob--3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="../landing/landing.html" class="nav-logo">
+        <svg class="nav-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span class="nav-logo-text">SmartForms</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="../auth/login.html" class="nav-link nav-link--login">Login</a>
+        <a href="../auth/login.html" class="nav-link nav-link--cta">Get Started</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-card" id="heroCard">
+      <div class="hero-badge" id="heroBadge">No code required</div>
+      <h1 class="hero-title" id="heroTitle">
+        Build Dynamic Forms &amp; Polls<br>
+        <span class="hero-title-gradient">Without Writing Code</span>
+      </h1>
+      <p class="hero-subtitle" id="heroSubtitle">
+        Create powerful surveys, registrations, feedback forms, onboarding forms, and live polls with a fully dynamic configuration system.
+      </p>
+      <div class="hero-actions" id="heroActions">
+        <a href="../auth/login.html" class="btn btn--primary" id="btnGetStarted">
+          <span class="btn-text">Get Started</span>
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3l5 5-5 5"/>
+          </svg>
+        </a>
+        <button class="btn btn--secondary" id="btnLearnMore">
+          <span class="btn-text">Learn More</span>
+        </button>
+      </div>
+      <div class="preview" id="preview">
+        <div class="preview-card" data-delay="0">
+          <div class="preview-card-inner">
+            <div class="preview-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 4H3a1 1 0 00-1 1v10a1 1 0 001 1h14a1 1 0 001-1V5a1 1 0 00-1-1z"/>
+                <path d="M8 8h4M8 12h4M5 8h.01M5 12h.01"/>
+              </svg>
+            </div>
+            <span class="preview-label">Forms</span>
+            <span class="preview-count">12 active</span>
+          </div>
+        </div>
+        <div class="preview-card" data-delay="0.15">
+          <div class="preview-card-inner">
+            <div class="preview-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="8"/>
+                <path d="M5 10l3 3 7-7"/>
+              </svg>
+            </div>
+            <span class="preview-label">Polls</span>
+            <span class="preview-count">5 active</span>
+          </div>
+        </div>
+        <div class="preview-card" data-delay="0.3">
+          <div class="preview-card-inner">
+            <div class="preview-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 18h16M6 14l2-6 4 4 2-6 4 8"/>
+              </svg>
+            </div>
+            <span class="preview-label">Analytics</span>
+            <span class="preview-count">Real-time</span>
+          </div>
+        </div>
+        <div class="preview-card" data-delay="0.45">
+          <div class="preview-card-inner">
+            <div class="preview-icon">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 10h3l2-6 3 12 2-8 2 4h6"/>
+              </svg>
+            </div>
+            <span class="preview-label">Live Responses</span>
+            <span class="preview-count">Streaming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Smart Survey Platform &bull; Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="../global/js/constants.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

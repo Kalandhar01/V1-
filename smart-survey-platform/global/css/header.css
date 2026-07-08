@@ -1,0 +1,108 @@
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 32px 16px; position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+}
+.top-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+.top-toggle {
+  display: none; flex-direction: column; gap: 4px; padding: 6px;
+  border-radius: 8px; margin-top: 2px;
+}
+.top-toggle span { display: block; width: 16px; height: 2px; background: var(--t3); border-radius: 2px; }
+.top-title { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.top-sub { font-size: 16px; color: var(--t2); margin-top: 4px; }
+.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.top-search {
+  position: relative; display: flex; align-items: center;
+  background: var(--card); border: 1px solid var(--b);
+  border-radius: 12px; padding: 0 12px;
+  transition: all 0.2s var(--ease); box-shadow: var(--shadow);
+}
+.top-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(109,93,246,0.06); }
+.top-search i { font-size: 15px; color: var(--t3); flex-shrink: 0; }
+.top-search-input {
+  border: none; background: none; padding: 11px 10px;
+  font-size: 15px; color: var(--t); outline: none;
+  font-family: inherit; width: 200px;
+}
+.top-search-input::placeholder { color: var(--t3); }
+.top-search-hint {
+  font-size: 10px; font-weight: 600; color: var(--t3);
+  background: var(--b2); padding: 2px 6px; border-radius: 5px; pointer-events: none;
+}
+
+.top-icon-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--t3); background: var(--card);
+  border: 1px solid var(--b); transition: all 0.12s ease; box-shadow: var(--shadow);
+}
+.top-icon-btn i { font-size: 15px; }
+.top-icon-btn:hover { border-color: var(--t3); color: var(--t2); }
+
+.top-notif {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--t3); background: var(--card);
+  border: 1px solid var(--b); box-shadow: var(--shadow);
+  transition: all 0.15s var(--ease); position: relative;
+}
+.top-notif i { font-size: 16px; }
+.top-notif:hover { border-color: var(--t3); }
+.top-notif-dot {
+  position: absolute; top: 7px; right: 7px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--card);
+}
+
+.top-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 24px; border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; transition: all 0.2s var(--ease);
+  box-shadow: 0 4px 16px rgba(109,93,246,0.2);
+  border: none; font-family: inherit; cursor: pointer;
+}
+.top-btn i { font-size: 14px; }
+.top-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(109,93,246,0.3); }
+.top-btn--ghost {
+  background: var(--card); color: var(--t2);
+  box-shadow: var(--shadow); border: 1px solid var(--b);
+}
+.top-btn--ghost:hover { background: var(--b2); border-color: var(--t3); transform: none; box-shadow: var(--shadow); }
+
+.top-profile {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 14px 4px 4px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--b); box-shadow: var(--shadow);
+}
+.top-profile-avatar {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+}
+.top-profile strong { font-size: 14px; font-weight: 600; display: block; line-height: 1.2; }
+.top-profile span { font-size: 12px; color: var(--t3); display: block; }
+
+.top-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 500; color: var(--t2);
+  padding: 8px 14px; border-radius: 10px;
+  transition: all 0.12s ease; flex-shrink: 0;
+}
+.top-back:hover { background: var(--b2); color: var(--t); }
+
+.top-greeting { font-size: 15px; color: var(--t2); margin-top: 2px; }
+.top-greeting-2 { font-size: 14px; color: var(--t3); margin-top: 1px; }
+
+@media (max-width: 768px) {
+  .top { padding: 14px 20px; flex-wrap: wrap; }
+  .top-title { font-size: 22px; }
+  .top-sub { font-size: 14px; }
+  .top-toggle { display: flex; }
+  .top-search { display: none; }
+  .top-right { width: 100%; justify-content: flex-end; }
+}

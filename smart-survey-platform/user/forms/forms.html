@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms — Smart Survey Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="../../global/css/variables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../dashboard/dashboard.html" class="sidebar-logo">
+          <i class="fas fa-layer-group"></i>
+          <span>SmartForms</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../dashboard/dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="forms.html" class="sidebar-link sidebar-link--active"><i class="fas fa-file-alt"></i> Forms</a>
+        <a href="../polls/polls.html" class="sidebar-link"><i class="fas fa-poll"></i> Polls</a>
+        <a href="../history/history.html" class="sidebar-link"><i class="fas fa-history"></i> History</a>
+        <a href="../profile/profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="sidebar-user-avatar" id="userAvatar">U</div>
+          <div class="sidebar-user-info">
+            <strong id="userName">User</strong>
+            <span id="userEmail">user@smartforms.com</span>
+          </div>
+        </div>
+        <button class="sidebar-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+        <div class="main-header-left">
+          <h1 class="main-title">Forms</h1>
+          <p class="main-subtitle" id="pageSubtitle">Available published forms</p>
+        </div>
+        <div class="main-header-right">
+          <a href="../dashboard/dashboard.html" class="btn btn--primary"><i class="fas fa-arrow-left"></i> Dashboard</a>
+        </div>
+      </header>
+
+      <div class="portal-grid">
+        <section class="portal-list-card">
+          <div class="portal-card-header">
+            <h2>Available Forms</h2>
+            <span class="status-badge status-badge--active" id="formCount">0</span>
+          </div>
+          <div class="portal-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="formSearch" placeholder="Search forms...">
+          </div>
+          <div class="portal-list" id="formsList"></div>
+        </section>
+
+        <section class="portal-detail-card form-panel--empty" id="formPanel">
+          <div class="portal-empty" id="formEmpty">
+            <i class="fas fa-file-alt"></i>
+            <p>Select a form to begin</p>
+          </div>
+          <div class="portal-detail" id="formDetail" hidden>
+            <form id="generatedForm" class="generated-form"></form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="portal-toast" id="toast"></div>
+
+  <script src="../../global/js/constants.js"></script>
+  <script src="../../global/js/storage.js"></script>
+  <script src="../../global/js/utils.js"></script>
+  <script src="../../global/js/validation.js"></script>
+  <script src="../../global/js/auth.js"></script>
+  <script src="forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSurvey — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../global/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../global/css/global.css">
+  <link rel="stylesheet" href="../../global/css/sidebar.css">
+  <link rel="stylesheet" href="../../global/css/header.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="app">
+  <div id="sidebar"></div>
+  <main class="main" id="main">
+    <div id="header"></div>
+    <div class="content">
+      <section class="sec">
+        <div class="sec-h">
+          <h2>Overview</h2>
+          <span class="sec-count" id="totalBadge">0</span>
+        </div>
+        <div class="grid-6">
+          <div class="stat">
+            <div class="stat-icon stat-icon--forms"><i class="fas fa-file-alt"></i></div>
+            <span class="stat-l">Total Forms</span>
+            <span class="stat-v" id="sForms">0</span>
+            <span class="stat-c" id="sFormsC">0 active</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon stat-icon--polls"><i class="fas fa-poll"></i></div>
+            <span class="stat-l">Total Polls</span>
+            <span class="stat-v" id="sPolls">0</span>
+            <span class="stat-c" id="sPollsC">0 active</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon stat-icon--resp"><i class="fas fa-file-alt"></i></div>
+            <span class="stat-l">Form Responses</span>
+            <span class="stat-v" id="sFormResp">0</span>
+            <span class="stat-c">total submissions</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon stat-icon--votes"><i class="fas fa-check-double"></i></div>
+            <span class="stat-l">Poll Responses</span>
+            <span class="stat-v" id="sPollResp">0</span>
+            <span class="stat-c">total votes</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon stat-icon--aforms"><i class="fas fa-file-alt"></i></div>
+            <span class="stat-l">Active Forms</span>
+            <span class="stat-v" id="sActiveForms">0</span>
+            <span class="stat-c" id="sInactiveC">0 inactive</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon stat-icon--apolls"><i class="fas fa-poll"></i></div>
+            <span class="stat-l">Active Polls</span>
+            <span class="stat-v" id="sActivePolls">0</span>
+            <span class="stat-c" id="sInactivePollsC">0 inactive</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Recent Forms</h2>
+            <span class="sec-count" id="formsBadge">0</span>
+            <a href="../forms/manage-forms.html" class="sec-link">View all →</a>
+          </div>
+          <div class="card-list" id="formsList"></div>
+        </section>
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Recent Polls</h2>
+            <span class="sec-count" id="pollsBadge">0</span>
+            <a href="../polls/manage-polls.html" class="sec-link">View all →</a>
+          </div>
+          <div class="card-list" id="pollsList"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Recent Submissions</h2>
+            <span class="sec-count" id="subBadge">0</span>
+            <a href="../responses/form-responses.html" class="sec-link">View all →</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th style="width:34px"></th><th>User</th><th>Form</th><th>Time</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="subBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Recent Votes</h2>
+            <span class="sec-count" id="voteBadge">0</span>
+            <a href="../polls/manage-polls.html" class="sec-link">View all →</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th style="width:34px"></th><th>User</th><th>Poll</th><th>Time</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="voteBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="sec">
+        <div class="sec-h">
+          <h2>Quick Actions</h2>
+        </div>
+        <div class="actions">
+          <a href="../forms/create-form.html" class="action">
+            <div class="action-icon action-icon--form"><i class="fas fa-plus"></i></div>
+            <span class="action-t">Create Form</span>
+          </a>
+          <a href="../polls/create-poll.html" class="action">
+            <div class="action-icon action-icon--poll"><i class="fas fa-poll"></i></div>
+            <span class="action-t">Create Poll</span>
+          </a>
+          <a href="../responses/form-responses.html" class="action">
+            <div class="action-icon action-icon--resp"><i class="fas fa-chart-bar"></i></div>
+            <span class="action-t">Responses</span>
+          </a>
+          <a href="../users/manage-users.html" class="action">
+            <div class="action-icon action-icon--users"><i class="fas fa-users"></i></div>
+            <span class="action-t">Users</span>
+          </a>
+          <a href="../settings/settings.html" class="action">
+            <div class="action-icon action-icon--settings"><i class="fas fa-cog"></i></div>
+            <span class="action-t">Settings</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="grid-3">
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Recent Activity</h2>
+            <span class="sec-count" id="actBadge">0</span>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Top Forms</h2>
+          </div>
+          <div class="rank-list" id="topForms"></div>
+        </section>
+        <section class="sec">
+          <div class="sec-h">
+            <h2>Top Polls</h2>
+          </div>
+          <div class="rank-list" id="topPolls"></div>
+        </section>
+      </div>
+
+      <section class="sec">
+        <div class="sec-h">
+          <h2>Platform Insights</h2>
+        </div>
+        <div class="grid-4">
+          <div class="insight">
+            <span class="insight-l">🏆 Most Submitted</span>
+            <span class="insight-v" id="insTopForm">-</span>
+            <span class="insight-c" id="insTopFormC">0 responses</span>
+          </div>
+          <div class="insight">
+            <span class="insight-l">🔥 Highest Voted</span>
+            <span class="insight-v" id="insTopPoll">-</span>
+            <span class="insight-c" id="insTopPollC">0 votes</span>
+          </div>
+          <div class="insight">
+            <span class="insight-l">📈 Completion Rate</span>
+            <span class="insight-v" id="insRate">0%</span>
+            <span class="insight-c">of users submitted</span>
+          </div>
+          <div class="insight">
+            <span class="insight-l">📅 Today</span>
+            <span class="insight-v" id="insToday">0</span>
+            <span class="insight-c">submissions today</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<script src="../../global/js/constants.js"></script>
+<script src="../../global/js/storage.js"></script>
+<script src="../../global/js/auth.js"></script>
+<script src="../../global/js/sidebar.js"></script>
+<script src="../../global/js/header.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
